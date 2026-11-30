@@ -1,0 +1,288 @@
+<section class="bg-white border border-gray-100 rounded-xl shadow-sm">
+
+    <!-- Directory heading -->
+    <div class="p-5 border-b border-gray-100">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div>
+                <h2 class="text-lg font-semibold text-gray-900">
+                    Platform Directory
+                </h2>
+                <p class="text-sm text-gray-500 mt-1">
+                    Browse and manage registered platform accounts.
+                </p>
+            </div>
+
+            <button
+                id="export-users"
+                type="button"
+                class="flex items-center justify-center gap-2 px-4 py-2 border border-gray-200 rounded-lg text-sm text-gray-700 hover:bg-gray-50 transition"
+            >
+                <i data-lucide="download" class="w-4 h-4"></i>
+                Export Results
+            </button>
+        </div>
+    </div>
+
+    <!-- Category tabs -->
+    <div class="px-5 pt-4 border-b border-gray-100 overflow-x-auto">
+        <div class="flex items-center gap-6 min-w-max">
+
+            <button class="directory-tab pb-3 border-b-2 border-blue-600 text-blue-700 text-sm font-semibold"
+                data-category="students">
+                Students
+                <span class="ml-1 text-xs text-gray-400">12,450</span>
+            </button>
+
+            <button class="directory-tab pb-3 border-b-2 border-transparent text-gray-500 text-sm font-medium"
+                data-category="employers">
+                Employers
+                <span class="ml-1 text-xs text-gray-400">142</span>
+            </button>
+
+            <button class="directory-tab pb-3 border-b-2 border-transparent text-gray-500 text-sm font-medium"
+                data-category="pending">
+                Pending Approval
+                <span class="ml-1 text-xs text-amber-600">28</span>
+            </button>
+
+            <button class="directory-tab pb-3 border-b-2 border-transparent text-gray-500 text-sm font-medium"
+                data-category="liaisons">
+                Campus Liaisons
+                <span class="ml-1 text-xs text-gray-400">86</span>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Search and filters -->
+    <div class="p-5 flex flex-col lg:flex-row gap-3">
+
+        <div class="relative flex-1">
+            <i data-lucide="search"
+                class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2">
+            </i>
+
+            <input
+                type="search"
+                id="user-search"
+                placeholder="Search name, email or institution..."
+                class="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm outline-none focus:border-blue-500"
+            >
+        </div>
+
+        <select id="user-status-filter"
+            class="px-4 py-2.5 border border-gray-200 rounded-lg text-sm text-gray-600 bg-white">
+            <option value="all">All statuses</option>
+            <option value="verified">Verified</option>
+            <option value="pending">Pending</option>
+            <option value="rejected">Rejected</option>
+        </select>
+
+        <select id="user-hub-filter"
+            class="px-4 py-2.5 border border-gray-200 rounded-lg text-sm text-gray-600 bg-white">
+            <option value="all">All regional hubs</option>
+            <option value="kampala">Kampala</option>
+            <option value="nairobi">Nairobi</option>
+            <option value="kigali">Kigali</option>
+            <option value="addis-ababa">Addis Ababa</option>
+        </select>
+
+        <button id="reset-user-filters"
+            class="flex items-center justify-center gap-2 px-4 py-2.5 border border-gray-200 rounded-lg text-sm text-gray-600 hover:bg-gray-50">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            Reset
+        </button>
+
+    </div>
+
+    <!-- Directory table -->
+    <div class="overflow-x-auto">
+
+        <!-- Bulk Actions Toolbar -->
+        <div
+            id="bulk-actions-toolbar"
+            class="hidden mb-4 rounded-xl border border-blue-100 bg-blue-50 p-4"
+        >
+            <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+
+                <!-- Selection Information -->
+                <div class="flex items-center gap-3">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 text-blue-700">
+                        <i data-lucide="users" class="h-5 w-5"></i>
+                    </span>
+
+                    <div>
+                        <p class="text-sm font-semibold text-gray-900">
+                            <span id="selected-users-count">0</span> users selected
+                        </p>
+                        <p class="text-xs text-gray-500">
+                            Choose an action for the selected users
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bulk Actions -->
+                <div class="flex flex-wrap items-center gap-2">
+
+                    <button
+                        type="button"
+                        id="bulk-approve-users"
+                        class="flex items-center gap-2 rounded-lg bg-green-600 px-3 py-2 text-xs font-medium text-white hover:bg-green-700"
+                    >
+                        <i data-lucide="check-circle" class="h-4 w-4"></i>
+                        Approve
+                    </button>
+
+                    <button
+                        type="button"
+                        id="bulk-reject-users"
+                        class="flex items-center gap-2 rounded-lg bg-red-600 px-3 py-2 text-xs font-medium text-white hover:bg-red-700"
+                    >
+                        <i data-lucide="x-circle" class="h-4 w-4"></i>
+                        Reject
+                    </button>
+
+                    <button
+                        type="button"
+                        id="bulk-suspend-users"
+                        class="flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50"
+                    >
+                        <i data-lucide="pause-circle" class="h-4 w-4"></i>
+                        Suspend
+                    </button>
+
+                    <button
+                        type="button"
+                        id="bulk-reactivate-users"
+                        class="flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50"
+                    >
+                        <i data-lucide="play-circle" class="h-4 w-4"></i>
+                        Reactivate
+                    </button>
+
+                    <button
+                        type="button"
+                        id="bulk-delete-users"
+                        class="flex items-center gap-2 rounded-lg border border-red-200 bg-white px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50"
+                    >
+                        <i data-lucide="trash-2" class="h-4 w-4"></i>
+                        Delete
+                    </button>
+
+                    <button
+                        type="button"
+                        id="bulk-export-users"
+                        class="flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50"
+                    >
+                        <i data-lucide="download" class="h-4 w-4"></i>
+                        Export
+                    </button>
+
+                    <button
+                        type="button"
+                        id="clear-user-selection"
+                        class="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-gray-500 hover:bg-white hover:text-gray-800"
+                    >
+                        <i data-lucide="x" class="h-4 w-4"></i>
+                        Clear
+                    </button>
+
+                </div>
+            </div>
+        </div>
+        <!-- End Bulk Actions Toolbar -->
+
+        <table class="w-full min-w-[1100px] text-left">
+
+            <thead class="bg-gray-50 border-y border-gray-100">
+                <tr class="text-xs text-gray-500 uppercase tracking-wide">
+
+                    <!-- Select Current Page -->
+                    <th class="px-5 py-4">
+                        <input
+                            type="checkbox"
+                            id="select-current-page-users"
+                            class="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                            aria-label="Select all users on this page"
+                        >
+                    </th>
+
+                    <th class="px-5 py-4 font-semibold">Account</th>
+                    <th class="px-5 py-4 font-semibold">Category</th>
+                    <th class="px-5 py-4 font-semibold">Regional Hub</th>
+                    <th class="px-5 py-4 font-semibold">Date Joined</th>
+                    <th class="px-5 py-4 font-semibold">Account Status</th>
+                    <th class="px-5 py-4 font-semibold">Verification Status</th>
+                    <th class="px-5 py-4 font-semibold text-right">Actions</th>
+
+                </tr>
+            </thead>
+
+            <tbody id="users-table-body" class="divide-y divide-gray-100">
+
+                <!-- data loaded from the users.js -->
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Pagination placeholder -->
+    
+    <!-- Directory Pagination -->
+    <div class="p-5 border-t border-gray-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+
+        <!-- Records information -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+
+            <p id="pagination-info" class="text-sm text-gray-500">
+                Showing 0–0 of 0 accounts
+            </p>
+
+            <div class="flex items-center gap-2">
+                <label for="users-per-page" class="text-sm text-gray-500">
+                    Rows per page:
+                </label>
+
+                <select
+                    id="users-per-page"
+                    class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 outline-none focus:border-blue-500"
+                >
+                    <option value="10" selected>10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- Pagination controls -->
+        <div id="pagination-controls" class="flex flex-wrap items-center gap-2">
+
+            <button
+                id="previous-page"
+                type="button"
+                disabled
+                class="rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-400 disabled:cursor-not-allowed"
+            >
+                Previous
+            </button>
+
+            <div id="pagination-pages" class="flex items-center gap-2">
+                <!-- Page buttons generated by JavaScript -->
+            </div>
+
+            <button
+                id="next-page"
+                type="button"
+                disabled
+                class="rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-400 disabled:cursor-not-allowed"
+            >
+                Next
+            </button>
+
+        </div>
+
+    </div>
+</section>

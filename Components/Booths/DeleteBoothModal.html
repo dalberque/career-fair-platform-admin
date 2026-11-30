@@ -1,0 +1,49 @@
+<!-- Delete Booth Confirmation Modal -->
+<div
+    id="delete-booth-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-gray-900/50 p-4"
+>
+    <div class="w-full max-w-md overflow-hidden rounded-xl bg-white shadow-xl">
+
+        <!-- Modal content -->
+        <div class="p-6">
+
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50">
+                <i data-lucide="trash-2" class="h-6 w-6 text-red-600"></i>
+            </div>
+
+            <h2 class="mt-4 text-center text-lg font-semibold text-gray-900">
+                Delete Booth
+            </h2>
+
+            <p class="mt-2 text-center text-sm leading-6 text-gray-500">
+                Are you sure you want to delete
+                <span id="delete-booth-name" class="font-semibold text-gray-800"></span>?
+                This action cannot be undone.
+            </p>
+
+        </div>
+
+        <!-- Modal actions -->
+        <div class="flex justify-end gap-3 border-t border-gray-100 bg-gray-50 px-6 py-4">
+
+            <button
+                id="cancel-delete-booth"
+                type="button"
+                class="rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+            >
+                Cancel
+            </button>
+
+            <button
+                id="confirm-delete-booth"
+                type="button"
+                class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-700"
+            >
+                Delete Booth
+            </button>
+
+        </div>
+
+    </div>
+</div>

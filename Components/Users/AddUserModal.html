@@ -1,0 +1,165 @@
+<div
+    id="add-user-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4"
+>
+    <div class="w-full max-w-2xl rounded-xl bg-white shadow-xl">
+
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between border-b border-gray-100 p-6">
+            <div>
+                <h2 class="text-lg font-semibold text-gray-800">
+                    Add New User
+                </h2>
+                <p class="mt-1 text-sm text-gray-500">
+                    Create an account and invite the user to activate it.
+                </p>
+            </div>
+
+            <button
+                id="close-add-user"
+                type="button"
+                class="text-gray-400 hover:text-gray-700"
+            >
+                <i data-lucide="x" class="h-5 w-5"></i>
+            </button>
+        </div>
+
+        <!-- Form -->
+        <form id="add-user-form" class="p-6">
+
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+
+                <!-- Full Name -->
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-gray-700">
+                        Full Name
+                    </label>
+                    <input
+                        type="text"
+                        name="name"
+                        required
+                        class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-blue-500"
+                        placeholder="Enter full name"
+                    >
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-gray-700">
+                        Email Address
+                    </label>
+                    <input
+                        type="email"
+                        name="email"
+                        required
+                        class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-blue-500"
+                        placeholder="Enter email address"
+                    >
+                </div>
+
+                <!-- Phone -->
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-gray-700">
+                        Phone Number
+                    </label>
+                    <input
+                        type="tel"
+                        name="phone"
+                        class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-blue-500"
+                        placeholder="Enter phone number"
+                    >
+                </div>
+
+                <!-- Category -->
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-gray-700">
+                        User Category
+                    </label>
+                    <select
+                        name="category"
+                        required
+                        class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-blue-500"
+                    >
+                        <option value="">Select category</option>
+                        <option value="students">Student</option>
+                        <option value="employers">Employer</option>
+                        <option value="liaisons">Campus Liaison</option>
+                    </select>
+                </div>
+
+                <!-- Institution -->
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-gray-700">
+                        Institution / Company
+                    </label>
+                    <input
+                        type="text"
+                        name="institution"
+                        required
+                        class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-blue-500"
+                        placeholder="Enter institution or company"
+                    >
+                </div>
+
+                <!-- Regional Hub -->
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-gray-700">
+                        Regional Hub
+                    </label>
+                    <select
+                        name="hub"
+                        required
+                        class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-blue-500"
+                    >
+                        <option value="">Select regional hub</option>
+                        <option value="kampala">Kampala</option>
+                        <option value="nairobi">Nairobi</option>
+                        <option value="kigali">Kigali</option>
+                        <option value="addis-ababa">Addis Ababa</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Activation Information -->
+            <div class="mt-6 rounded-lg border border-blue-100 bg-blue-50 p-4">
+                <div class="flex gap-3">
+                    <i data-lucide="mail-check" class="mt-0.5 h-5 w-5 text-blue-600"></i>
+
+                    <div>
+                        <p class="text-sm font-semibold text-blue-800">
+                            Account Activation Invitation
+                        </p>
+                        <p class="mt-1 text-xs leading-5 text-blue-700">
+                            The account will initially be pending activation.
+                            The user will receive a secure invitation to verify
+                            their email and create their own password.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="mt-7 flex justify-end gap-3 border-t border-gray-100 pt-5">
+
+                <button
+                    id="cancel-add-user"
+                    type="button"
+                    class="rounded-lg border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
+                >
+                    Create Account
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>

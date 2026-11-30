@@ -1,0 +1,53 @@
+
+<!-- Delete Event Confirmation Modal -->
+<div
+    id="delete-event-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-gray-900/50 p-4"
+>
+    <div class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
+
+        <!-- Warning icon -->
+        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
+            <i data-lucide="alert-triangle" class="h-6 w-6"></i>
+        </div>
+
+        <!-- Confirmation message -->
+        <div class="mt-4 text-center">
+
+            <h2 class="text-lg font-semibold text-gray-800">
+                Delete Event?
+            </h2>
+
+            <p class="mt-2 text-sm leading-6 text-gray-500">
+                Are you sure you want to delete
+                <span id="delete-event-name" class="font-semibold text-gray-700">
+                    this event
+                </span>?
+                This action cannot be undone.
+            </p>
+
+        </div>
+
+        <!-- Modal actions -->
+        <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-center">
+
+            <button
+                id="cancel-delete-event"
+                type="button"
+                class="rounded-lg border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50"
+            >
+                Cancel
+            </button>
+
+            <button
+                id="confirm-delete-event"
+                type="button"
+                class="rounded-lg bg-red-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-red-700"
+            >
+                Delete Event
+            </button>
+
+        </div>
+
+    </div>
+</div>

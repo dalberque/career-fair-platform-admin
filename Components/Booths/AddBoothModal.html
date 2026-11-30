@@ -1,0 +1,169 @@
+<!-- Add/Edit Booth Modal -->
+<div
+    id="add-booth-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-gray-900/50 p-4"
+>
+    <div class="my-auto w-full max-w-2xl overflow-hidden rounded-xl bg-white shadow-xl">
+
+        <!-- Modal header -->
+        <div class="flex items-center justify-between border-b border-gray-100 px-6 py-4">
+            <div>
+                <h2 id="booth-modal-title" class="text-lg font-semibold text-gray-900">
+                    Add New Booth
+                </h2>
+                <p class="mt-1 text-xs text-gray-500">
+                    Enter the booth information below.
+                </p>
+            </div>
+
+            <button
+                id="close-add-booth"
+                type="button"
+                class="rounded-lg p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700"
+                aria-label="Close booth form"
+            >
+                <i data-lucide="x" class="h-5 w-5"></i>
+            </button>
+        </div>
+
+        <!-- Booth form -->
+        <form id="booth-form">
+
+            <input type="hidden" id="booth-id">
+
+            <div class="grid grid-cols-1 gap-5 p-6 sm:grid-cols-2">
+
+                <!-- Booth number -->
+                <div>
+                    <label for="booth-number" class="mb-1.5 block text-sm font-medium text-gray-700">
+                        Booth Number <span class="text-red-500">*</span>
+                    </label>
+                    <input
+                        id="booth-number"
+                        type="text"
+                        maxlength="30"
+                        required
+                        placeholder="e.g. A-001"
+                        class="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    >
+                </div>
+
+                <!-- Event -->
+                <div>
+                    <label for="booth-event" class="mb-1.5 block text-sm font-medium text-gray-700">
+                        Event <span class="text-red-500">*</span>
+                    </label>
+                    <select
+                        id="booth-event"
+                        required
+                        class="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    >
+                        <option value="">Select an event</option>
+                    </select>
+                </div>
+
+                <!-- Location -->
+                <div>
+                    <label for="booth-location" class="mb-1.5 block text-sm font-medium text-gray-700">
+                        Location <span class="text-red-500">*</span>
+                    </label>
+                    <input
+                        id="booth-location"
+                        type="text"
+                        maxlength="150"
+                        required
+                        placeholder="e.g. Hall A, Row 1"
+                        class="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    >
+                </div>
+
+                <!-- Booth size -->
+                <div>
+                    <label for="booth-size" class="mb-1.5 block text-sm font-medium text-gray-700">
+                        Booth Size <span class="text-red-500">*</span>
+                    </label>
+                    <select
+                        id="booth-size"
+                        required
+                        class="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    >
+                        <option value="">Select booth size</option>
+                        <option value="Small">Small</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Large">Large</option>
+                        <option value="Premium">Premium</option>
+                    </select>
+                </div>
+
+                <!-- Exhibitor -->
+                <div>
+                    <label for="booth-exhibitor" class="mb-1.5 block text-sm font-medium text-gray-700">
+                        Exhibitor
+                    </label>
+                    <input
+                        id="booth-exhibitor"
+                        type="text"
+                        maxlength="150"
+                        placeholder="Company or organization name"
+                        class="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    >
+                </div>
+
+                <!-- Status -->
+                <div>
+                    <label for="booth-status" class="mb-1.5 block text-sm font-medium text-gray-700">
+                        Status <span class="text-red-500">*</span>
+                    </label>
+                    <select
+                        id="booth-status"
+                        required
+                        class="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    >
+                        <option value="available">Available</option>
+                        <option value="allocated">Allocated</option>
+                        <option value="unavailable">Unavailable</option>
+                    </select>
+                </div>
+
+                <!-- Description -->
+                <div class="sm:col-span-2">
+                    <label for="booth-description" class="mb-1.5 block text-sm font-medium text-gray-700">
+                        Description
+                    </label>
+                    <textarea
+                        id="booth-description"
+                        rows="3"
+                        maxlength="2000"
+                        placeholder="Additional booth information..."
+                        class="w-full resize-y rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <!-- Modal footer -->
+            <div class="flex justify-end gap-3 border-t border-gray-100 px-6 py-4">
+
+                <button
+                    id="cancel-add-booth"
+                    type="button"
+                    class="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    id="save-booth-btn"
+                    type="submit"
+                    class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
+                >
+                    <i data-lucide="save" class="h-4 w-4"></i>
+                    Save Booth
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>

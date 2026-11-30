@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "chart.js": "^4.6.1",
+    "lucide": "^1.75.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

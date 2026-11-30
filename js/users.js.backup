@@ -1,0 +1,1751 @@
+// Sample users data
+// This will eventually be replaced with API data.
+
+// Sample users data
+// Frontend demonstration data — API integration comes later.
+
+let usersData = [
+    {
+        id: 1,
+        name: 'Sarah Namusoke',
+        email: 'sarah.namusoke@example.com',
+        institution: 'Makerere University',
+        category: 'students',
+        hub: 'kampala',
+        joined: '12 Nov 2026',
+        account_status: 'active',
+        verification_status: 'verified'
+    },
+    {
+        id: 2,
+        name: 'David Mwangi',
+        email: 'david.mwangi@example.com',
+        institution: 'University of Nairobi',
+        category: 'students',
+        hub: 'nairobi',
+        joined: '10 Nov 2026',
+        account_status: 'active',
+        verification_status: 'pending'
+    },
+    {
+        id: 3,
+        name: 'Amina Hassan',
+        email: 'amina.hassan@example.com',
+        institution: 'Kigali Innovation Hub',
+        category: 'liaisons',
+        hub: 'kigali',
+        joined: '08 Nov 2026',
+        account_status: 'active',
+        verification_status: 'verified'
+    },
+    {
+        id: 4,
+        name: 'Tech Solutions Ltd',
+        email: 'info@techsolutions.example',
+        institution: 'Tech Solutions Ltd',
+        category: 'employers',
+        hub: 'kampala',
+        joined: '06 Nov 2026',
+        account_status: 'active',
+        verification_status: 'verified'
+    },
+    {
+        id: 5,
+        name: 'Grace Atieno',
+        email: 'grace.atieno@example.com',
+        institution: 'Kenyatta University',
+        category: 'students',
+        hub: 'nairobi',
+        joined: '04 Nov 2026',
+        account_status: 'active',
+        verification_status: 'rejected'
+    },
+    {
+        id: 6,
+        name: 'Rwanda Careers Ltd',
+        email: 'careers@example.com',
+        institution: 'Rwanda Careers Ltd',
+        category: 'employers',
+        hub: 'kigali',
+        joined: '02 Nov 2026',
+        account_status: 'active',
+        verification_status: 'pending'
+    }
+];
+
+// Directory filter state
+let activeCategory = 'all';
+let activeSearchTerm = '';
+let activeStatus = 'all';
+let activeHub = 'all';
+
+// Pagination state
+let currentPage = 1;
+let usersPerPage = 10;
+let filteredUsers = [];
+
+// Track selected users(for the implementation of checkboxes)
+let selectedUserIds = new Set();
+
+// Apply all directory filters together
+
+function applyDirectoryFilters() {
+    filteredUsers = usersData.filter(user => {
+
+        // Category filter
+        const matchesCategory =
+            activeCategory === 'all' ||
+            (activeCategory === 'pending'
+                ? user.verification_status === 'pending'
+                : user.category === activeCategory);
+
+        // Search filter
+        const query = activeSearchTerm.toLowerCase();
+
+        const matchesSearch =
+            user.name.toLowerCase().includes(query) ||
+            user.email.toLowerCase().includes(query) ||
+            user.institution.toLowerCase().includes(query);
+
+        // Verification status filter
+        const matchesStatus =
+            activeStatus === 'all' ||
+            user.verification_status === activeStatus;
+
+        // Regional hub filter
+        const matchesHub =
+            activeHub === 'all' ||
+            user.hub === activeHub;
+
+        return (
+            matchesCategory &&
+            matchesSearch &&
+            matchesStatus &&
+            matchesHub
+        );
+    });
+
+    // Keep the current page within the available page range.
+    const totalPages = Math.ceil(filteredUsers.length / usersPerPage);
+    currentPage = Math.max(1, Math.min(currentPage, totalPages || 1));
+
+    renderUsers(filteredUsers);
+}
+
+
+// Render users in the directory table
+
+function renderUsers(users) {
+    const tableBody = document.getElementById('users-table-body');
+
+    if (!tableBody) {
+        console.warn('Users table body not found.');
+        return;
+    }
+
+    // Calculate records for the current page.
+    const startIndex = (currentPage - 1) * usersPerPage;
+    const endIndex = startIndex + usersPerPage;
+
+    const paginatedUsers = users.slice(startIndex, endIndex);
+
+    // Update pagination information and controls.
+    renderPagination(users.length);
+
+    if (paginatedUsers.length === 0) {
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="7" class="px-6 py-10 text-center text-gray-500">
+                    No users found matching your criteria.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tableBody.innerHTML = paginatedUsers.map(user => `
+        <tr class="hover:bg-gray-50 transition">
+            <td class="px-5 py-4">
+                <input
+                    type="checkbox"
+                    class="user-selection-checkbox w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    data-select-user-id="${user.id}"
+                    ${selectedUserIds.has(String(user.id)) ? 'checked' : ''}
+                    aria-label="Select ${user.name}"
+                >
+            </td>
+            <td class="px-6 py-4">
+                <div class="font-medium text-gray-900">${user.name}</div>
+                <div class="text-xs text-gray-500">${user.email}</div>
+            </td>
+
+            <td class="px-6 py-4 text-sm text-gray-600 capitalize">
+                ${user.category.replace('-', ' ')}
+            </td>
+
+            <td class="px-6 py-4 text-sm text-gray-600 capitalize">
+                ${user.hub.replace('-', ' ')}
+            </td>
+
+            <td class="px-6 py-4 text-sm text-gray-600">
+                ${user.joined}
+            </td>
+
+            <!-- Account Status -->
+            <td class="px-5 py-4">
+                <span class="inline-flex rounded-full px-3 py-1 text-xs font-medium ${getAccountStatusClass(user.account_status)}">
+                    ${formatUserStatus(user.account_status)}
+                </span>
+            </td>
+
+            <!-- Verification Status -->
+            <td class="px-5 py-4">
+                <span class="inline-flex rounded-full px-3 py-1 text-xs font-medium ${getVerificationStatusClass(user.verification_status)}">
+                    ${formatUserStatus(user.verification_status)}
+                </span>
+            </td>
+
+            <!-- Actions -->
+            <td class="px-6 py-4 text-right">
+                <button
+                    type="button"
+                    class="text-gray-500 hover:text-blue-700"
+                    title="View user"
+                    data-user-id="${user.id}"
+                >
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+
+                <button
+                    type="button"
+                    class="text-gray-500 hover:text-red-600 transition"
+                    title="Delete user"
+                    data-delete-user-id="${user.id}"
+                >
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+            </td>
+        </tr>
+    `).join('');
+
+    lucide.createIcons();
+    updateUserSelectionUI();
+}
+
+//function for the implementation of the checkers on the user's page
+function initializeUserSelection() {
+    const tableBody = document.getElementById('users-table-body');
+    const selectAllCheckbox = document.getElementById(
+        'select-current-page-users'
+    );
+
+    if (!tableBody || !selectAllCheckbox) return;
+
+    // Handle individual user selection
+    tableBody.addEventListener('change', function(event) {
+        if (!event.target.matches('.user-selection-checkbox')) return;
+
+        const userId = event.target.dataset.selectUserId;
+
+        if (event.target.checked) {
+            selectedUserIds.add(userId);
+        } else {
+            selectedUserIds.delete(userId);
+        }
+
+        // Clear all selected users
+        const clearSelectionButton = document.getElementById(
+            'clear-user-selection'
+        );
+
+        if (clearSelectionButton) {
+            clearSelectionButton.addEventListener('click', function() {
+                selectedUserIds.clear();
+
+                // Re-render the current page to uncheck all row checkboxes
+                renderUsers(filteredUsers);
+            });
+        }
+
+        // Handle bulk verification approval
+        const approveButton = document.getElementById('bulk-approve-users');
+
+        if (approveButton) {
+            approveButton.addEventListener('click', bulkApproveUsers);
+        }
+
+        // Handle bulk verification rejection
+        const rejectButton = document.getElementById('bulk-reject-users');
+
+        if (rejectButton) {
+            rejectButton.addEventListener('click', bulkRejectUsers);
+        }
+
+        // Handle bulk account suspension
+        const suspendButton = document.getElementById('bulk-suspend-users');
+
+        if (suspendButton) {
+            suspendButton.addEventListener('click', bulkSuspendUsers);
+        }
+
+        // Handle bulk account reactivation
+        const reactivateButton = document.getElementById(
+            'bulk-reactivate-users'
+        );
+        if (reactivateButton) {
+            reactivateButton.addEventListener('click', bulkReactivateUsers);
+        }
+
+        // Handle bulk deletion
+        const bulkDeleteButton = document.getElementById(
+            'bulk-delete-users'
+        );
+
+        if (bulkDeleteButton) {
+            bulkDeleteButton.addEventListener(
+                'click',
+                bulkDeleteUsers
+            );
+        }
+
+        // Handle export of selected users
+        const exportSelectedButton = document.getElementById(
+            'bulk-export-users'
+        );
+
+        if (exportSelectedButton) {
+            exportSelectedButton.addEventListener(
+                'click',
+                exportSelectedUsersToCSV
+            );
+        }
+
+        updateUserSelectionUI();
+    });
+
+    // Handle selecting or deselecting the current page
+    selectAllCheckbox.addEventListener('change', function() {
+        const checkboxes = tableBody.querySelectorAll(
+            '.user-selection-checkbox'
+        );
+
+        checkboxes.forEach(checkbox => {
+            const userId = checkbox.dataset.selectUserId;
+
+            if (selectAllCheckbox.checked) {
+                selectedUserIds.add(userId);
+            } else {
+                selectedUserIds.delete(userId);
+            }
+
+            checkbox.checked = selectAllCheckbox.checked;
+        });
+
+        updateUserSelectionUI();
+    });
+
+    updateUserSelectionUI();
+}
+
+//function that updates the checker selection
+
+function updateUserSelectionUI() {
+    const tableBody = document.getElementById('users-table-body');
+    const selectAllCheckbox = document.getElementById(
+        'select-current-page-users'
+    );
+
+    const toolbar = document.getElementById('bulk-actions-toolbar');
+    const selectedCount = document.getElementById('selected-users-count');
+
+    if (!tableBody || !selectAllCheckbox) return;
+
+    const checkboxes = [
+        ...tableBody.querySelectorAll('.user-selection-checkbox')
+    ];
+
+    const selectedOnCurrentPage = checkboxes.filter(
+        checkbox => selectedUserIds.has(checkbox.dataset.selectUserId)
+    ).length;
+
+    // Update header checkbox
+    selectAllCheckbox.checked =
+        checkboxes.length > 0 &&
+        selectedOnCurrentPage === checkboxes.length;
+
+    selectAllCheckbox.indeterminate =
+        selectedOnCurrentPage > 0 &&
+        selectedOnCurrentPage < checkboxes.length;
+
+    // Update bulk actions toolbar
+    const totalSelected = selectedUserIds.size;
+
+    if (toolbar) {
+        toolbar.classList.toggle('hidden', totalSelected === 0);
+    }
+
+    if (selectedCount) {
+        selectedCount.textContent = totalSelected;
+    }
+}
+
+
+//function that handles pagination rendering
+
+function renderPagination(totalRecords) {
+    const paginationInfo = document.getElementById('pagination-info');
+    const paginationPages = document.getElementById('pagination-pages');
+    const previousButton = document.getElementById('previous-page');
+    const nextButton = document.getElementById('next-page');
+
+    if (!paginationInfo || !paginationPages || !previousButton || !nextButton) {
+        return;
+    }
+
+    const totalPages = Math.ceil(totalRecords / usersPerPage);
+
+    const startRecord = totalRecords === 0
+        ? 0
+        : (currentPage - 1) * usersPerPage + 1;
+
+    const endRecord = Math.min(
+        currentPage * usersPerPage,
+        totalRecords
+    );
+
+    paginationInfo.textContent =
+        `Showing ${startRecord}–${endRecord} of ${totalRecords} accounts`;
+
+    // Previous and Next buttons
+    previousButton.disabled = currentPage === 1;
+    nextButton.disabled = currentPage >= totalPages;
+
+    previousButton.className = currentPage === 1
+        ? 'rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-400 disabled:cursor-not-allowed'
+        : 'rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50';
+
+    nextButton.className = currentPage >= totalPages
+        ? 'rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-400 disabled:cursor-not-allowed'
+        : 'rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50';
+
+    // Display a maximum of five page numbers.
+    const maxVisiblePages = 5;
+
+    let startPage = Math.max(1, currentPage - 2);
+    let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+
+    startPage = Math.max(1, endPage - maxVisiblePages + 1);
+
+    let pageButtons = '';
+
+    for (let page = startPage; page <= endPage; page++) {
+        pageButtons += `
+            <button
+                type="button"
+                data-page="${page}"
+                class="rounded-lg px-3 py-2 text-sm ${
+                    page === currentPage
+                        ? 'bg-blue-700 text-white'
+                        : 'border border-gray-200 text-gray-700 hover:bg-gray-50'
+                }"
+                ${page === currentPage ? 'aria-current="page"' : ''}
+            >
+                ${page}
+            </button>
+        `;
+    }
+
+    paginationPages.innerHTML = pageButtons;
+}
+
+// function for the initialization of pagination
+function initializePagination() {
+    const previousButton = document.getElementById('previous-page');
+    const nextButton = document.getElementById('next-page');
+    const paginationPages = document.getElementById('pagination-pages');
+    const usersPerPageSelect = document.getElementById('users-per-page');
+
+    if (!previousButton || !nextButton || !paginationPages || !usersPerPageSelect) {
+        return;
+    }
+
+    previousButton.addEventListener('click', () => {
+        if (currentPage > 1) {
+            currentPage--;
+            renderUsers(filteredUsers);
+        }
+    });
+
+    nextButton.addEventListener('click', () => {
+        const totalPages = Math.ceil(filteredUsers.length / usersPerPage);
+
+        if (currentPage < totalPages) {
+            currentPage++;
+            renderUsers(filteredUsers);
+        }
+    });
+
+    paginationPages.addEventListener('click', event => {
+        const button = event.target.closest('[data-page]');
+
+        if (!button) return;
+
+        currentPage = Number(button.dataset.page);
+        renderUsers(filteredUsers);
+    });
+
+    usersPerPageSelect.addEventListener('change', () => {
+        usersPerPage = Number(usersPerPageSelect.value);
+        currentPage = 1;
+
+        renderUsers(filteredUsers);
+    });
+}
+
+
+// filter users by category
+function filterUsersByCategory(category) {
+    activeCategory = category;
+    applyDirectoryFilters();
+}
+// Initialize directory category tabs
+function initializeUserTabs() {
+    const tabs = document.querySelectorAll('.directory-tab');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const category = tab.dataset.category;
+
+            // Remove active styling from all tabs
+            tabs.forEach(item => {
+                item.classList.remove(
+                    'border-blue-600',
+                    'text-blue-700',
+                    'font-semibold'
+                );
+
+                item.classList.add(
+                    'border-transparent',
+                    'text-gray-500',
+                    'font-medium'
+                );
+            });
+
+            // Apply active styling to selected tab
+            tab.classList.remove(
+                'border-transparent',
+                'text-gray-500',
+                'font-medium'
+            );
+
+            tab.classList.add(
+                'border-blue-600',
+                'text-blue-700',
+                'font-semibold'
+            );
+
+            filterUsersByCategory(category);
+        });
+    });
+}
+// Search users by name, email or institution
+function searchUsers(searchTerm) {
+    activeSearchTerm = searchTerm;
+    applyDirectoryFilters();
+}
+// Initialize user search
+function initializeUserSearch() {
+    const searchInput = document.getElementById('user-search');
+
+    if (!searchInput) {
+        console.warn('User search input not found.');
+        return;
+    }
+
+    searchInput.addEventListener('input', () => {
+        searchUsers(searchInput.value);
+    });
+}
+// Initialize status filter
+function initializeStatusFilter() {
+    const statusFilter = document.getElementById('user-status-filter');
+
+    if (!statusFilter) return;
+
+    statusFilter.addEventListener('change', () => {
+        activeStatus = statusFilter.value;
+        applyDirectoryFilters();
+    });
+}
+
+
+// Initialize regional hub filter
+function initializeHubFilter() {
+    const hubFilter = document.getElementById('user-hub-filter');
+
+    if (!hubFilter) return;
+
+    hubFilter.addEventListener('change', () => {
+        activeHub = hubFilter.value;
+        applyDirectoryFilters();
+    });
+}
+// Reset all directory filters
+function resetDirectoryFilters() {
+    // Reset filter state
+    activeCategory = 'all';
+    activeSearchTerm = '';
+    activeStatus = 'all';
+    activeHub = 'all';
+
+    // Reset input fields
+    document.getElementById('user-search').value = '';
+    document.getElementById('user-status-filter').value = 'all';
+    document.getElementById('user-hub-filter').value = 'all';
+
+    // Reset tab appearance
+    const tabs = document.querySelectorAll('.directory-tab');
+
+    tabs.forEach(tab => {
+        tab.classList.remove(
+            'border-blue-600',
+            'text-blue-700',
+            'font-semibold'
+        );
+
+        tab.classList.add(
+            'border-transparent',
+            'text-gray-500',
+            'font-medium'
+        );
+    });
+
+    // Refresh directory
+    applyDirectoryFilters();
+}
+
+
+// Initialize reset button
+function initializeResetFilters() {
+    const resetButton = document.getElementById('reset-user-filters');
+
+    if (!resetButton) return;
+
+    resetButton.addEventListener('click', resetDirectoryFilters);
+}
+// Open an individual user's profile
+function openUserProfile(userId) {
+    const user = usersData.find(
+        user => user.id === Number(userId)
+    );
+
+    if (!user) {
+        console.warn('User record not found.');
+        return;
+    }
+
+    const modal = document.getElementById('user-profile-modal');
+    const profileContent = document.getElementById('user-profile-content');
+
+    if (!modal || !profileContent) {
+        console.warn('User profile modal not found.');
+        return;
+    }
+
+    let accountActions = '';
+
+    if (user.account_status === 'active') {
+        accountActions = `
+            <button
+                type="button"
+                data-account-action="suspend"
+                data-user-id="${user.id}"
+                class="rounded-lg bg-yellow-100 px-4 py-2 text-sm font-medium text-yellow-700 hover:bg-yellow-200"
+            >
+                Suspend Account
+            </button>
+
+            <button
+                type="button"
+                data-account-action="deactivate"
+                data-user-id="${user.id}"
+                class="rounded-lg bg-red-100 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-200"
+            >
+                Deactivate Account
+            </button>
+        `;
+    } else if (user.account_status === 'suspended') {
+        accountActions = `
+            <button
+                type="button"
+                data-account-action="reactivate"
+                data-user-id="${user.id}"
+                class="rounded-lg bg-green-100 px-4 py-2 text-sm font-medium text-green-700 hover:bg-green-200"
+            >
+                Reactivate Account
+            </button>
+
+            <button
+                type="button"
+                data-account-action="deactivate"
+                data-user-id="${user.id}"
+                class="rounded-lg bg-red-100 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-200"
+            >
+                Deactivate Account
+            </button>
+        `;
+    } else if (user.account_status === 'pending_activation') {
+        accountActions = `
+            <button
+                type="button"
+                data-account-action="deactivate"
+                data-user-id="${user.id}"
+                class="rounded-lg bg-red-100 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-200"
+            >
+                Deactivate Account
+            </button>
+        `;
+    }
+
+    //account verification to be toggled by the admin
+    let verificationActions = '';
+
+    if (user.verification_status === 'pending') {
+        verificationActions = `
+            <button
+                type="button"
+                data-verification-action="approve"
+                data-user-id="${user.id}"
+                class="rounded-lg bg-green-100 px-4 py-2 text-sm font-medium text-green-700 hover:bg-green-200"
+            >
+                Approve Verification
+            </button>
+
+            <button
+                type="button"
+                data-verification-action="reject"
+                data-user-id="${user.id}"
+                class="rounded-lg bg-red-100 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-200"
+            >
+                Reject Verification
+            </button>
+        `;
+    } else if (user.verification_status === 'rejected') {
+        verificationActions = `
+            <button
+                type="button"
+                data-verification-action="approve"
+                data-user-id="${user.id}"
+                class="rounded-lg bg-green-100 px-4 py-2 text-sm font-medium text-green-700 hover:bg-green-200"
+            >
+                Approve Verification
+            </button>
+        `;
+    }
+
+    profileContent.innerHTML = `
+        <div class="space-y-6">
+
+            <!-- User identity -->
+            <div class="flex items-center gap-4">
+                <div class="flex h-14 w-14 items-center justify-center rounded-full bg-blue-100 text-xl font-semibold text-blue-700">
+                    ${user.name.charAt(0).toUpperCase()}
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900">
+                        ${user.name}
+                    </h3>
+
+                    <p class="text-sm text-gray-500">
+                        ${user.email}
+                    </p>
+                </div>
+            </div>
+
+            <!-- User information -->
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+                <div>
+                    <p class="text-xs font-medium uppercase text-gray-400">
+                        Institution / Company
+                    </p>
+                    <p class="mt-1 text-sm font-medium text-gray-800">
+                        ${user.institution}
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-xs font-medium uppercase text-gray-400">
+                        Account Category
+                    </p>
+                    <p class="mt-1 text-sm font-medium text-gray-800 capitalize">
+                        ${user.category.replace('-', ' ')}
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-xs font-medium uppercase text-gray-400">
+                        Regional Hub
+                    </p>
+                    <p class="mt-1 text-sm font-medium text-gray-800 capitalize">
+                        ${user.hub.replace('-', ' ')}
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-xs font-medium uppercase text-gray-400">
+                        Registration Date
+                    </p>
+                    <p class="mt-1 text-sm font-medium text-gray-800">
+                        ${user.joined}
+                    </p>
+                </div>
+
+                <!-- Account Status -->
+                <div>
+                    <p class="text-xs font-medium uppercase text-gray-400">
+                        Account Status
+                    </p>
+
+                    <span class="mt-1 inline-block rounded-full px-3 py-1 text-xs font-medium ${
+                        user.account_status === 'active'
+                            ? 'bg-green-100 text-green-700'
+                            : user.account_status === 'suspended'
+                                ? 'bg-red-100 text-red-700'
+                                : 'bg-yellow-100 text-yellow-700'
+                    }">
+                        ${user.account_status.charAt(0).toUpperCase() + user.account_status.slice(1)}
+                    </span>
+                </div>
+
+                <!-- Verification Status -->
+                <div>
+                    <p class="text-xs font-medium uppercase text-gray-400">
+                        Verification Status
+                    </p>
+
+                    <span class="mt-1 inline-block rounded-full px-3 py-1 text-xs font-medium ${
+                        user.verification_status === 'verified'
+                            ? 'bg-green-100 text-green-700'
+                            : user.verification_status === 'pending'
+                                ? 'bg-yellow-100 text-yellow-700'
+                                : 'bg-red-100 text-red-700'
+                    }">
+                        ${user.verification_status.charAt(0).toUpperCase() + user.verification_status.slice(1)}
+                    </span>
+                </div>
+
+                <div>
+                    <p class="text-xs font-medium uppercase text-gray-400">
+                        User ID
+                    </p>
+                    <p class="mt-1 text-sm font-medium text-gray-800">
+                        #${user.id}
+                    </p>
+                </div>
+
+            </div>
+        </div>
+            
+            <!-- Verification Management -->
+            <div class="border-t border-gray-100 pt-5">
+                <h4 class="text-sm font-semibold text-gray-900">
+                    Verification Management
+                </h4>
+
+                <p class="mt-1 text-sm text-gray-500">
+                    Review and manage this user's verification status.
+                </p>
+
+                <div class="mt-4 flex flex-wrap gap-3">
+                    ${
+                        verificationActions ||
+                        '<p class="text-sm text-green-700">This user has been verified.</p>'
+                    }
+                </div>
+            </div>
+
+
+            <!-- Account Management Actions -->
+            <div class="border-t border-gray-100 pt-5">
+                <h4 class="text-sm font-semibold text-gray-900">
+                    Account Management
+                </h4>
+
+                <p class="mt-1 text-sm text-gray-500">
+                    Manage access to this user's account.
+                </p>
+
+                <div class="mt-4 flex flex-wrap gap-3">
+                    ${accountActions}
+                </div>
+            </div>
+
+        </div>
+    `;
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+
+    lucide.createIcons();
+}
+
+//function for updating the account status by the admin
+
+function updateAccountStatus(userId, newStatus) {
+    const user = usersData.find(
+        user => user.id === Number(userId)
+    );
+
+    if (!user) {
+        console.warn('User record not found.');
+        return;
+    }
+
+    const allowedTransitions = {
+        active: ['suspended', 'deactivated'],
+        suspended: ['active', 'deactivated'],
+        pending_activation: ['deactivated'],
+        deactivated: []
+    };
+
+    if (!allowedTransitions[user.account_status]?.includes(newStatus)) {
+        alert('This account status change is not allowed.');
+        return;
+    }
+
+    const statusLabels = {
+        active: 'Active',
+        suspended: 'Suspended',
+        deactivated: 'Deactivated'
+    };
+
+    const confirmed = confirm(
+        `Are you sure you want to change ${user.name}'s account status to ${statusLabels[newStatus]}?`
+    );
+
+    if (!confirmed) return;
+
+    user.account_status = newStatus;
+
+    // Refresh the profile with the updated status and available actions.
+    openUserProfile(user.id);
+
+    // Refresh the directory table.
+    applyDirectoryFilters();
+
+    alert(`Account status updated to ${statusLabels[newStatus]}.`);
+}
+
+// function for updating the account verification status
+function updateVerificationStatus(userId, newStatus) {
+    const user = usersData.find(
+        user => user.id === Number(userId)
+    );
+
+    if (!user) {
+        console.warn('User record not found.');
+        return;
+    }
+
+    const allowedTransitions = {
+        pending: ['verified', 'rejected'],
+        rejected: ['verified'],
+        verified: []
+    };
+
+    if (!allowedTransitions[user.verification_status]?.includes(newStatus)) {
+        alert('This verification status change is not allowed.');
+        return;
+    }
+
+    const statusLabels = {
+        verified: 'Verified',
+        rejected: 'Rejected'
+    };
+
+    const confirmed = confirm(
+        `Are you sure you want to mark ${user.name} as ${statusLabels[newStatus]}?`
+    );
+
+    if (!confirmed) return;
+
+    user.verification_status = newStatus;
+
+    // Refresh the profile with the updated status and actions.
+    openUserProfile(user.id);
+
+    // Refresh the directory.
+    applyDirectoryFilters();
+
+    alert(`Verification status updated to ${statusLabels[newStatus]}.`);
+   
+}
+
+//bulk user approval by the admin
+function bulkApproveUsers() {
+    const selectedUsers = usersData.filter(user =>
+        selectedUserIds.has(String(user.id))
+    );
+
+    const eligibleUsers = selectedUsers.filter(user =>
+        user.verification_status === 'pending'
+    );
+
+    if (eligibleUsers.length === 0) {
+        alert('No selected users are awaiting verification.');
+        return;
+    }
+
+    const confirmed = confirm(
+        `Are you sure you want to approve ${eligibleUsers.length} selected user(s)?`
+    );
+
+    if (!confirmed) return;
+
+    eligibleUsers.forEach(user => {
+        user.verification_status = 'verified';
+    });
+
+    selectedUserIds.clear();
+
+    applyDirectoryFilters();
+
+    alert(
+        `Successfully approved ${eligibleUsers.length} user(s).`
+    );
+}
+
+//function for bulk rejection of users
+function bulkRejectUsers() {
+    const selectedUsers = usersData.filter(user =>
+        selectedUserIds.has(String(user.id))
+    );
+
+    const eligibleUsers = selectedUsers.filter(user =>
+        user.verification_status === 'pending'
+    );
+
+    if (eligibleUsers.length === 0) {
+        alert('No selected users are awaiting verification.');
+        return;
+    }
+
+    const confirmed = confirm(
+        `Are you sure you want to reject ${eligibleUsers.length} selected user(s)?`
+    );
+
+    if (!confirmed) return;
+
+    eligibleUsers.forEach(user => {
+        user.verification_status = 'rejected';
+    });
+
+    selectedUserIds.clear();
+
+    applyDirectoryFilters();
+
+    alert(
+        `Successfully rejected ${eligibleUsers.length} user(s).`
+    );
+}
+
+// function for the bulk suspension of user accounts
+function bulkSuspendUsers() {
+    const selectedUsers = usersData.filter(user =>
+        selectedUserIds.has(String(user.id))
+    );
+
+    const eligibleUsers = selectedUsers.filter(user =>
+        user.account_status === 'active'
+    );
+
+    if (eligibleUsers.length === 0) {
+        alert('No selected active accounts are available for suspension.');
+        return;
+    }
+
+    const confirmed = confirm(
+        `Are you sure you want to suspend ${eligibleUsers.length} account(s)?`
+    );
+
+    if (!confirmed) return;
+
+    eligibleUsers.forEach(user => {
+        user.account_status = 'suspended';
+    });
+
+    selectedUserIds.clear();
+
+    applyDirectoryFilters();
+
+    alert(
+        `Successfully suspended ${eligibleUsers.length} account(s).`
+    );
+}
+
+//function for the bulk Reactivation of user accounts
+function bulkReactivateUsers() {
+    const selectedUsers = usersData.filter(user =>
+        selectedUserIds.has(String(user.id))
+    );
+
+    const eligibleUsers = selectedUsers.filter(user =>
+        user.account_status === 'suspended'
+    );
+
+    if (eligibleUsers.length === 0) {
+        alert('No selected suspended accounts are available for reactivation.');
+        return;
+    }
+
+    const confirmed = confirm(
+        `Are you sure you want to reactivate ${eligibleUsers.length} account(s)?`
+    );
+
+    if (!confirmed) return;
+
+    eligibleUsers.forEach(user => {
+        user.account_status = 'active';
+    });
+
+    selectedUserIds.clear();
+
+    applyDirectoryFilters();
+
+    alert(
+        `Successfully reactivated ${eligibleUsers.length} account(s).`
+    );
+}
+
+//function for the bulk deletion of user accounts
+function bulkDeleteUsers() {
+    const selectedUsers = usersData.filter(user =>
+        selectedUserIds.has(String(user.id))
+    );
+
+    if (selectedUsers.length === 0) {
+        alert('Please select at least one user to delete.');
+        return;
+    }
+
+    const confirmed = confirm(
+        `Are you sure you want to delete ${selectedUsers.length} selected user(s)? This action cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    const selectedIds = new Set(
+        selectedUsers.map(user => String(user.id))
+    );
+
+    usersData = usersData.filter(user =>
+        !selectedIds.has(String(user.id))
+    );
+
+    selectedUserIds.clear();
+
+    currentPage = 1;
+
+    applyDirectoryFilters();
+
+    alert(`Successfully deleted ${selectedUsers.length} user(s).`);
+}
+
+
+//function that initializes user verification management
+function initializeVerificationManagement() {
+    const profileContent = document.getElementById('user-profile-content');
+
+    if (!profileContent) return;
+
+    profileContent.addEventListener('click', event => {
+        const button = event.target.closest('[data-verification-action]');
+
+        if (!button) return;
+
+        const userId = button.dataset.userId;
+        const action = button.dataset.verificationAction;
+
+        const statusMap = {
+            approve: 'verified',
+            reject: 'rejected'
+        };
+
+        const newStatus = statusMap[action];
+
+        if (!newStatus) return;
+
+        updateVerificationStatus(userId, newStatus);
+    });
+}
+
+
+function initializeAccountManagement() {
+    const profileContent = document.getElementById('user-profile-content');
+
+    if (!profileContent) return;
+
+    profileContent.addEventListener('click', event => {
+        const button = event.target.closest('[data-account-action]');
+
+        if (!button) return;
+
+        const userId = button.dataset.userId;
+        const action = button.dataset.accountAction;
+
+        const statusMap = {
+            suspend: 'suspended',
+            reactivate: 'active',
+            deactivate: 'deactivated'
+        };
+
+        const newStatus = statusMap[action];
+
+        if (!newStatus) return;
+
+        updateAccountStatus(userId, newStatus);
+    });
+}
+
+
+// Initialize user profile interactions
+function initializeUserProfile() {
+    const tableBody = document.getElementById('users-table-body');
+    const modal = document.getElementById('user-profile-modal');
+
+    if (!tableBody || !modal) return;
+
+    // Handle eye icon clicks
+    tableBody.addEventListener('click', event => {
+        const button = event.target.closest('[data-user-id]');
+
+        if (!button) return;
+
+        openUserProfile(button.dataset.userId);
+    });
+
+    // Close buttons
+    const closeButtons = [
+        document.getElementById('close-user-profile'),
+        document.getElementById('close-user-profile-footer')
+    ];
+
+    closeButtons.forEach(button => {
+        button?.addEventListener('click', closeUserProfile);
+    });
+
+    // Close when clicking the backdrop
+    modal.addEventListener('click', event => {
+        if (event.target === modal) {
+            closeUserProfile();
+        }
+    });
+}
+
+
+// Close user profile modal
+function closeUserProfile() {
+    const modal = document.getElementById('user-profile-modal');
+
+    if (!modal) return;
+
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+}
+
+// Store the user awaiting deletion
+let userPendingDeletion = null;
+
+
+// Open delete confirmation modal
+function openDeleteUserModal(userId) {
+    const user = usersData.find(
+        user => user.id === Number(userId)
+    );
+
+    if (!user) return;
+
+    userPendingDeletion = user.id;
+
+    const modal = document.getElementById('delete-user-modal');
+    const userName = document.getElementById('delete-user-name');
+
+    if (!modal || !userName) return;
+
+    userName.textContent = user.name;
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+
+    lucide.createIcons();
+}
+
+
+// Close delete confirmation modal
+function closeDeleteUserModal() {
+    const modal = document.getElementById('delete-user-modal');
+
+    if (!modal) return;
+
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+
+    userPendingDeletion = null;
+}
+
+
+// Confirm user deletion
+function confirmUserDeletion() {
+    if (userPendingDeletion === null) return;
+
+    const userIndex = usersData.findIndex(
+        user => user.id === userPendingDeletion
+    );
+
+    if (userIndex === -1) return;
+
+    usersData.splice(userIndex, 1);
+
+    closeDeleteUserModal();
+
+    // Refresh directory using active filters
+    applyDirectoryFilters();
+}
+
+// Initialize delete functionality
+function initializeUserDeletion() {
+    const tableBody = document.getElementById('users-table-body');
+
+    const cancelButton = document.getElementById('cancel-delete-user');
+    const confirmButton = document.getElementById('confirm-delete-user');
+    const modal = document.getElementById('delete-user-modal');
+
+    if (!tableBody || !modal) return;
+
+    // Handle trash-can clicks
+    tableBody.addEventListener('click', event => {
+        const button = event.target.closest('[data-delete-user-id]');
+
+        if (!button) return;
+
+        openDeleteUserModal(button.dataset.deleteUserId);
+    });
+
+    // Cancel deletion
+    cancelButton?.addEventListener('click', closeDeleteUserModal);
+
+    // Confirm deletion
+    confirmButton?.addEventListener('click', confirmUserDeletion);
+
+    // Close when clicking outside the modal
+    modal.addEventListener('click', event => {
+        if (event.target === modal) {
+            closeDeleteUserModal();
+        }
+    });
+}
+
+// Open Add User Modal
+function openAddUserModal() {
+    const modal = document.getElementById('add-user-modal');
+
+    if (!modal) return;
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+}
+
+
+// Close Add User Modal
+function closeAddUserModal() {
+    const modal = document.getElementById('add-user-modal');
+
+    if (!modal) return;
+
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+}
+
+
+// Initialize Add User Modal Events
+function initializeAddUser() {
+
+    const openButton = document.getElementById('open-add-user');
+    const closeButton = document.getElementById('close-add-user');
+    const cancelButton = document.getElementById('cancel-add-user');
+    const modal = document.getElementById('add-user-modal');
+
+    const addUserForm = document.getElementById('add-user-form');
+
+    if (!modal) {
+        console.error('Add User modal was not found.');
+        return;
+    }
+
+    // Open modal
+    if (openButton) {
+        openButton.onclick = openAddUserModal;
+    }
+
+    // Close using X button
+    if (closeButton) {
+        closeButton.onclick = closeAddUserModal;
+    }
+
+    // Close using Cancel button
+    if (cancelButton) {
+        cancelButton.onclick = closeAddUserModal;
+    }
+
+    // Close when clicking outside the modal panel
+    modal.onclick = function (event) {
+        if (event.target === modal) {
+            closeAddUserModal();
+        }
+    };
+    // Handle Add User form submission
+    if (addUserForm) {
+        addUserForm.addEventListener('submit', handleAddUserSubmit);
+    }
+}
+
+// Handle Add User Form Submission
+function handleAddUserSubmit(event) {
+
+    event.preventDefault();
+
+    const form = event.target;
+    const formData = new FormData(form);
+
+    // Collect form information
+    const name = formData.get('name').trim();
+    const email = formData.get('email').trim().toLowerCase();
+    const phone = formData.get('phone').trim();
+    const category = formData.get('category');
+    const institution = formData.get('institution').trim();
+    const hub = formData.get('hub');
+
+    // Check for duplicate email addresses
+    const emailExists = usersData.some(user =>
+        user.email.toLowerCase() === email
+    );
+
+    if (emailExists) {
+        alert('A user with this email address already exists.');
+        return;
+    }
+
+    // Generate a unique local ID
+    const newUserId = Math.max(
+        0,
+        ...usersData.map(user => user.id)
+    ) + 1;
+
+    // Format registration date
+    const joined = new Date().toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+    });
+
+    // Create the new user record
+    const newUser = {
+        id: newUserId,
+        name,
+        email,
+        phone,
+        institution,
+        category,
+        hub,
+        joined,
+        account_status: 'pending_activation',
+        verification_status: 'pending'
+    };
+
+    // Add the record to the local dataset
+    usersData.push(newUser);
+
+    // Reset directory filters so the new user is visible
+    resetDirectoryFilters();
+
+    // Close and reset the form
+    form.reset();
+    closeAddUserModal();
+
+    // Display confirmation
+    alert(
+        'Account record added successfully! ' +
+        'The activation invitation will be implemented during backend integration.'
+    );
+}
+
+// Format account and verification statuses for display
+function formatUserStatus(status) {
+    const labels = {
+        pending_activation: 'Pending Activation',
+        active: 'Active',
+        suspended: 'Suspended',
+        deactivated: 'Deactivated',
+        verified: 'Verified',
+        pending: 'Pending',
+        rejected: 'Rejected'
+    };
+
+    return labels[status] || status;
+}
+
+function getAccountStatusClass(status) {
+    const classes = {
+        active: 'bg-green-100 text-green-700',
+        pending_activation: 'bg-yellow-100 text-yellow-700',
+        suspended: 'bg-red-100 text-red-700',
+        deactivated: 'bg-gray-100 text-gray-700'
+    };
+
+    return classes[status] || 'bg-gray-100 text-gray-700';
+}
+
+function getVerificationStatusClass(status) {
+    const classes = {
+        verified: 'bg-green-100 text-green-700',
+        pending: 'bg-yellow-100 text-yellow-700',
+        rejected: 'bg-red-100 text-red-700'
+    };
+
+    return classes[status] || 'bg-gray-100 text-gray-700';
+}
+
+// Export filtered users to CSV
+function exportUsersToCSV() {
+    if (filteredUsers.length === 0) {
+        alert('There are no users to export.');
+        return;
+    }
+
+    const headers = [
+        'User ID',
+        'Full Name',
+        'Email Address',
+        'Institution / Company',
+        'Category',
+        'Regional Hub',
+        'Registration Date',
+        'Account Status',
+        'Verification Status'
+    ];
+
+    const rows = filteredUsers.map(user => [
+        user.id,
+        user.name,
+        user.email,
+        user.institution,
+        user.category,
+        user.hub,
+        user.joined,
+        formatUserStatus(user.account_status),
+        formatUserStatus(user.verification_status)
+    ]);
+
+    // Escape CSV values and protect against spreadsheet formula injection.
+    function escapeCSV(value) {
+        let text = String(value ?? '');
+
+        if (/^[\s]*[=+\-@]/.test(text)) {
+            text = "'" + text;
+        }
+
+        return `"${text.replace(/"/g, '""')}"`;
+    }
+
+    const csvContent = [
+        headers.map(escapeCSV).join(','),
+        ...rows.map(row => row.map(escapeCSV).join(','))
+    ].join('\r\n');
+
+    // BOM helps Excel and other spreadsheet applications recognize UTF-8.
+    const blob = new Blob(
+        ['\uFEFF' + csvContent],
+        { type: 'text/csv;charset=utf-8;' }
+    );
+
+    const downloadUrl = URL.createObjectURL(blob);
+
+    const downloadLink = document.createElement('a');
+
+    const date = new Date().toISOString().slice(0, 10);
+
+    downloadLink.href = downloadUrl;
+    downloadLink.download = `careerfair-users-${date}.csv`;
+
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
+
+    URL.revokeObjectURL(downloadUrl);
+
+    
+}
+
+//function that handles the full directory export
+function exportDirectoryToCSV() {
+    if (usersData.length === 0) {
+        alert('There are no user records to export.');
+        return;
+    }
+
+    const headers = [
+        'User ID',
+        'Full Name',
+        'Email Address',
+        'Institution / Company',
+        'Category',
+        'Regional Hub',
+        'Registration Date',
+        'Account Status',
+        'Verification Status'
+    ];
+
+    const rows = usersData.map(user => [
+        user.id,
+        user.name,
+        user.email,
+        user.institution,
+        user.category,
+        user.hub,
+        user.joined,
+        formatUserStatus(user.account_status),
+        formatUserStatus(user.verification_status)
+    ]);
+
+    function escapeCSV(value) {
+        let text = String(value ?? '');
+
+        if (/^[\s]*[=+\-@]/.test(text)) {
+            text = "'" + text;
+        }
+
+        return `"${text.replace(/"/g, '""')}"`;
+    }
+
+    const csvContent = [
+        headers.map(escapeCSV).join(','),
+        ...rows.map(row => row.map(escapeCSV).join(','))
+    ].join('\r\n');
+
+    const blob = new Blob(
+        ['\uFEFF' + csvContent],
+        { type: 'text/csv;charset=utf-8;' }
+    );
+
+    const downloadUrl = URL.createObjectURL(blob);
+    const downloadLink = document.createElement('a');
+
+    const date = new Date().toISOString().slice(0, 10);
+
+    downloadLink.href = downloadUrl;
+    downloadLink.download = `careerfair-full-directory-${date}.csv`;
+
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
+
+    URL.revokeObjectURL(downloadUrl);
+}
+
+//function that exports only the checked users into a CSV file
+function exportSelectedUsersToCSV() {
+    const selectedUsers = usersData.filter(user =>
+        selectedUserIds.has(String(user.id))
+    );
+
+    if (selectedUsers.length === 0) {
+        alert('Please select at least one user to export.');
+        return;
+    }
+
+    const headers = [
+        'User ID',
+        'Full Name',
+        'Email Address',
+        'Institution / Company',
+        'Category',
+        'Regional Hub',
+        'Registration Date',
+        'Account Status',
+        'Verification Status'
+    ];
+
+    const rows = selectedUsers.map(user => [
+        user.id,
+        user.name,
+        user.email,
+        user.institution,
+        user.category,
+        user.hub,
+        user.joined,
+        formatUserStatus(user.account_status),
+        formatUserStatus(user.verification_status)
+    ]);
+
+    function escapeCSV(value) {
+        let text = String(value ?? '');
+
+        if (/^[\s]*[=+\-@]/.test(text)) {
+            text = "'" + text;
+        }
+
+        return `"${text.replace(/"/g, '""')}"`;
+    }
+
+    const csvContent = [
+        headers.map(escapeCSV).join(','),
+        ...rows.map(row => row.map(escapeCSV).join(','))
+    ].join('\r\n');
+
+    const blob = new Blob(
+        ['\uFEFF' + csvContent],
+        { type: 'text/csv;charset=utf-8;' }
+    );
+
+    const downloadUrl = URL.createObjectURL(blob);
+    const downloadLink = document.createElement('a');
+
+    const date = new Date().toISOString().slice(0, 10);
+
+    downloadLink.href = downloadUrl;
+    downloadLink.download = `careerfair-selected-users-${date}.csv`;
+
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
+
+    URL.revokeObjectURL(downloadUrl);
+
+    selectedUserIds.clear();
+    renderUsers(filteredUsers);
+}
+// Initialize user export interaction
+function initializeUserExport() {
+
+    //exports filtered users
+    const exportButton = document.getElementById('export-users');
+
+    if (!exportButton) return;
+
+    exportButton.addEventListener('click', exportUsersToCSV);
+    
+    // Handle full directory export
+    const exportDirectoryButton = document.getElementById(
+        'export-directory'
+    );
+
+    if (exportDirectoryButton) {
+        exportDirectoryButton.addEventListener(
+            'click',
+            exportDirectoryToCSV
+        );
+    }
+}
+

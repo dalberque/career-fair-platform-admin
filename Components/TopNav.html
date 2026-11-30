@@ -1,0 +1,122 @@
+
+<header
+  id="admin-topnav"
+  class="sticky top-0 z-30 flex h-[54px] w-full items-center
+         justify-between border-b border-gray-100 bg-white
+         px-5"
+>
+  <!-- Left section: Search -->
+  <div class="flex flex-1 items-center">
+    <div class="relative w-full max-w-[340px]">
+
+      <i
+        data-lucide="search"
+        class="absolute left-3 top-1/2 h-3.5 w-3.5
+               -translate-y-1/2 text-gray-400"
+      ></i>
+
+      <input
+        type="search"
+        placeholder="Search anything..."
+        class="h-[32px] w-full rounded-md border
+               border-gray-200 bg-gray-50 pl-9 pr-14
+               text-[11px] text-gray-700 outline-none
+               placeholder:text-gray-400
+               focus:border-blue-400 focus:bg-white
+               focus:ring-2 focus:ring-blue-50"
+      />
+
+      <span
+        class="absolute right-2 top-1/2 -translate-y-1/2
+               rounded border border-gray-200 bg-white
+               px-1.5 py-0.5 text-[9px] text-gray-400"
+      >
+        ⌘ K
+      </span>
+
+    </div>
+  </div>
+
+  <!-- Right section -->
+  <div class="flex items-center gap-3">
+
+    <!-- Event selector -->
+    <button
+      type="button"
+      class="flex h-[32px] items-center gap-2 rounded-md
+             border border-gray-200 bg-white px-2.5
+             text-[10px] font-medium text-gray-700
+             transition hover:bg-gray-50"
+    >
+      <i
+        data-lucide="calendar-days"
+        class="h-3.5 w-3.5 text-gray-500"
+      ></i>
+
+      <span>Career Expo 2026</span>
+
+      <i
+        data-lucide="chevron-down"
+        class="h-3 w-3 text-gray-400"
+      ></i>
+    </button>
+
+    <!-- Notifications -->
+    <button
+      type="button"
+      aria-label="Notifications"
+      class="relative flex h-8 w-8 items-center
+             justify-center rounded-md text-gray-500
+             transition hover:bg-gray-100"
+    >
+      <i
+        data-lucide="bell"
+        class="h-[17px] w-[17px]"
+      ></i>
+
+      <span
+        class="absolute right-1.5 top-1.5 h-1.5 w-1.5
+               rounded-full border border-white bg-red-500"
+      ></span>
+    </button>
+
+    <!-- Divider -->
+    <div class="h-7 w-px bg-gray-200"></div>
+
+    <!-- Administrator profile -->
+    <button
+      type="button"
+      class="flex items-center gap-2 rounded-md
+             py-1 pl-1 pr-1.5 transition hover:bg-gray-50"
+    >
+
+      <!-- Avatar -->
+      <div
+        class="flex h-[30px] w-[30px] items-center
+               justify-center rounded-full bg-blue-100
+               text-[11px] font-semibold text-blue-700"
+      >
+        AD
+      </div>
+
+      <!-- User information -->
+      <div class="hidden text-left sm:block">
+        <p class="text-[10px] font-semibold leading-4
+                  text-gray-800">
+          Admin User
+        </p>
+
+        <p class="text-[9px] leading-3 text-gray-400">
+          Super Administrator
+        </p>
+      </div>
+
+      <i
+        data-lucide="chevron-down"
+        class="h-3 w-3 text-gray-400"
+      ></i>
+
+    </button>
+
+  </div>
+</header>

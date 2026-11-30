@@ -1,0 +1,4 @@
+RewriteEngine On
+
+# Send API requests to the public entry point.
+RewriteRule ^api/v1(?:/.*)?$ public/index.php [QSA,L]

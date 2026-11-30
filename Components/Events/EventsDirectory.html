@@ -1,0 +1,190 @@
+
+<!-- Events directory -->
+<div class="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm">
+
+    <!-- Directory header -->
+    <div class="flex flex-col gap-4 border-b border-gray-100 p-5 lg:flex-row lg:items-center lg:justify-between">
+
+        <div>
+            <h2 class="text-lg font-semibold text-gray-800">
+                Events Directory
+            </h2>
+            <p class="mt-1 text-sm text-gray-500">
+                View and manage all CareerFair events.
+            </p>
+        </div>
+
+        <!-- Search -->
+        <div class="relative w-full lg:max-w-xs">
+            <i data-lucide="search" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"></i>
+
+            <input
+                id="event-search"
+                type="text"
+                placeholder="Search events..."
+                class="w-full rounded-lg border border-gray-200 py-2.5 pl-9 pr-4 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            >
+        </div>
+
+    </div>
+
+    <!-- Filters -->
+    <div class="flex flex-col gap-3 border-b border-gray-100 bg-gray-50/70 p-5 sm:flex-row sm:items-center">
+
+        <div class="w-full sm:max-w-xs">
+            <label for="event-status-filter" class="mb-1.5 block text-xs font-medium text-gray-600">
+                Event Status
+            </label>
+
+            <select
+                id="event-status-filter"
+                class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            >
+                <option value="all">All Statuses</option>
+                <option value="draft">Draft</option>
+                <option value="published">Published</option>
+                <option value="ongoing">Ongoing</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+        </div>
+
+        <div class="w-full sm:max-w-xs">
+            <label for="event-date-filter" class="mb-1.5 block text-xs font-medium text-gray-600">
+                Date
+            </label>
+
+            <select
+                id="event-date-filter"
+                class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            >
+                <option value="all">All Dates</option>
+                <option value="upcoming">Upcoming</option>
+                <option value="past">Past Events</option>
+            </select>
+        </div>
+
+        <button
+            id="reset-event-filters"
+            type="button"
+            class="mt-auto inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-100"
+        >
+            <i data-lucide="rotate-ccw" class="h-4 w-4"></i>
+            Reset Filters
+        </button>
+
+    </div>
+
+    <!-- Bulk Actions Toolbar -->
+    <div
+        id="events-bulk-toolbar"
+        class="hidden flex-col gap-3 border-b border-blue-100 bg-blue-50/60 p-4 sm:flex-row sm:items-center sm:justify-between"
+    >
+        <div class="flex items-center gap-2">
+            <span class="text-sm font-semibold text-blue-800">
+                <span id="selected-event-count">0</span> events selected
+            </span>
+
+            <button
+                id="clear-event-selection"
+                type="button"
+                class="text-xs font-medium text-gray-600 underline hover:text-gray-900"
+            >
+                Clear selection
+            </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+
+            <button
+                id="bulk-publish-events"
+                type="button"
+                class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-xs font-medium text-white transition hover:bg-blue-700"
+            >
+                <i data-lucide="send" class="h-4 w-4"></i>
+                Publish
+            </button>
+
+            <button
+                id="bulk-cancel-events"
+                type="button"
+                class="inline-flex items-center gap-2 rounded-lg border border-orange-200 bg-white px-3 py-2 text-xs font-medium text-orange-700 transition hover:bg-orange-50"
+            >
+                <i data-lucide="ban" class="h-4 w-4"></i>
+                Cancel
+            </button>
+
+            <button
+                id="bulk-delete-events"
+                type="button"
+                class="inline-flex items-center gap-2 rounded-lg bg-red-600 px-3 py-2 text-xs font-medium text-white transition hover:bg-red-700"
+            >
+                <i data-lucide="trash-2" class="h-4 w-4"></i>
+                Delete
+            </button>
+
+        </div>
+    </div>
+    <!-- Events table -->
+    <div class="overflow-x-auto">
+
+        <table class="w-full min-w-[900px] text-left text-sm">
+
+            <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
+                <tr>
+                    <th class="w-12 px-5 py-4">
+                        <input
+                            id="select-all-events"
+                            type="checkbox"
+                            class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                            aria-label="Select all events on this page"
+                        >
+                    </th>
+                    <th class="px-5 py-4 font-semibold">Event</th>
+                    <th class="px-5 py-4 font-semibold">Date</th>
+                    <th class="px-5 py-4 font-semibold">Venue</th>
+                    <th class="px-5 py-4 font-semibold">Participants</th>
+                    <th class="px-5 py-4 font-semibold">Status</th>
+                    <th class="px-5 py-4 text-right font-semibold">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="events-table-body" class="divide-y divide-gray-100">
+
+                <!-- Event records will be rendered here dynamically -->
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Empty state -->
+    <div id="events-empty-state" class="hidden px-5 py-12 text-center">
+        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gray-100 text-gray-400">
+            <i data-lucide="calendar-x" class="h-6 w-6"></i>
+        </div>
+
+        <h3 class="mt-4 text-sm font-semibold text-gray-800">
+            No events found
+        </h3>
+
+        <p class="mt-1 text-sm text-gray-500">
+            Try adjusting your search or filters.
+        </p>
+    </div>
+
+    <!-- Pagination -->
+    <div class="flex flex-col gap-3 border-t border-gray-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+
+        <p id="events-pagination-info" class="text-sm text-gray-500">
+            Showing 0 events
+        </p>
+
+        <div id="events-pagination-controls" class="flex items-center gap-2">
+            <!-- Pagination controls will be rendered here -->
+        </div>
+
+    </div>
+
+</div>

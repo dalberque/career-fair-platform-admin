@@ -1,0 +1,82 @@
+<section
+  id="broadcast-banner"
+  class="relative mx-4 mt-2 flex min-h-[64px] items-center
+         justify-between overflow-hidden rounded-lg
+         border border-blue-800 bg-[#1762a5] px-3 py-2
+         text-white shadow-sm"
+>
+  <!-- Decorative background -->
+  <div class="pointer-events-none absolute -right-8 -top-12
+              h-32 w-32 rounded-full bg-blue-400/10">
+  </div>
+
+  <!-- Left: Broadcast information -->
+  <div class="relative flex min-w-0 items-center gap-3">
+
+    <!-- Broadcast icon -->
+    <div class="flex h-10 w-10 shrink-0 items-center
+                justify-center rounded-md bg-blue-800/70">
+
+      <i data-lucide="radio-tower"
+         class="h-5 w-5 text-blue-50">
+      </i>
+
+    </div>
+
+    <!-- Information -->
+    <div class="min-w-0 space-y-0.5">
+
+      <div class="flex items-center gap-1.5">
+        <span class="text-[9px] font-bold uppercase
+                     tracking-wider text-blue-100">
+          Live Hybrid Session Active
+        </span>
+
+        <span class="h-1.5 w-1.5 animate-pulse
+                     rounded-full bg-green-400">
+        </span>
+      </div>
+
+      <p class="truncate text-[11px] font-medium
+                text-white">
+        Sarit Expo Main Auditorium streaming to Kigali,
+        Kampala & Addis Ababa
+      </p>
+
+      <p class="text-[10px] text-blue-100">
+        University Hubs with 99.8% uplink integrity.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- Right: Capacity and monitoring -->
+  <div class="relative ml-3 flex shrink-0 items-center gap-2">
+
+    <!-- Capacity indicator -->
+    <div class="hidden rounded-md bg-blue-300/25
+                px-2.5 py-1.5 sm:block">
+      <p class="whitespace-nowrap text-[9px] font-semibold
+                text-blue-50">
+        Hall Peak: 84% Capacity
+      </p>
+    </div>
+
+    <!-- Monitoring button -->
+    <button
+      type="button"
+      class="flex h-8 items-center gap-1.5 rounded-md
+             bg-white px-3 text-[10px] font-medium
+             text-blue-800 shadow-sm transition
+             hover:bg-blue-50"
+    >
+      Monitor Broadcast
+
+      <i data-lucide="external-link"
+         class="h-3 w-3">
+      </i>
+    </button>
+
+  </div>
+</section>

@@ -1,0 +1,348 @@
+<section class="mt-6 bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+
+    <!-- Section Header -->
+    <div class="p-5 border-b border-slate-100">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+            <div>
+                <div class="flex items-center gap-2">
+                    <h2 class="text-lg font-bold text-slate-800">
+                        Pending Company Approvals
+                    </h2>
+
+                    <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold">
+                        12 Pending
+                    </span>
+                </div>
+
+                <p class="text-sm text-slate-500 mt-1">
+                    Review and verify companies requesting to join CareerFair Africa.
+                </p>
+            </div>
+
+            <button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
+                <i data-lucide="building-2" class="w-4 h-4"></i>
+                View All Companies
+            </button>
+
+        </div>
+    </div>
+
+
+    <!-- Filters and Search -->
+    <div class="p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+
+        <div class="flex flex-wrap items-center gap-2">
+
+            <button class="px-3 py-2 rounded-lg bg-blue-50 text-blue-700 text-xs font-semibold">
+                All Pending (12)
+            </button>
+
+            <button class="px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-50 text-xs font-medium">
+                New Submissions
+            </button>
+
+            <button class="px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-50 text-xs font-medium">
+                In Review
+            </button>
+
+        </div>
+
+        <div class="relative w-full md:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+
+            <input
+                type="search"
+                placeholder="Search companies..."
+                class="w-full pl-9 pr-3 py-2.5 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-400"
+            >
+        </div>
+
+    </div>
+
+
+    <!-- Approvals Table -->
+    <div class="overflow-x-auto">
+
+        <table class="w-full min-w-[850px] text-left">
+
+            <thead class="bg-slate-50 border-y border-slate-100">
+                <tr>
+                    <th class="px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">
+                        Company
+                    </th>
+
+                    <th class="px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">
+                        Industry
+                    </th>
+
+                    <th class="px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">
+                        Submitted
+                    </th>
+
+                    <th class="px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">
+                        Status
+                    </th>
+
+                    <th class="px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">
+                        Documents
+                    </th>
+
+                    <th class="px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide text-right">
+                        Actions
+                    </th>
+                </tr>
+            </thead>
+
+
+            <tbody class="divide-y divide-slate-100">
+
+                <!-- Company 1 -->
+                <tr class="hover:bg-slate-50/70 transition">
+
+                    <td class="px-5 py-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">
+                                S
+                            </div>
+
+                            <div>
+                                <p class="text-sm font-semibold text-slate-800">Safaricom PLC</p>
+                                <p class="text-xs text-slate-400">recruitment@safaricom.co.ke</p>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td class="px-5 py-4 text-sm text-slate-600">Telecommunications</td>
+
+                    <td class="px-5 py-4 text-sm text-slate-600">Nov 17, 2026</td>
+
+                    <td class="px-5 py-4">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                            Pending Review
+                        </span>
+                    </td>
+
+                    <td class="px-5 py-4">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+                            <i data-lucide="file-check" class="w-4 h-4"></i>
+                            Complete
+                        </span>
+                    </td>
+
+                    <td class="px-5 py-4">
+                        <div class="flex items-center justify-end gap-2">
+                            <button title="View company" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-blue-600">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+
+                            <button title="Approve company" class="px-3 py-2 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold hover:bg-emerald-100">
+                                Approve
+                            </button>
+
+                            <button title="More options" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100">
+                                <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </td>
+
+                </tr>
+
+
+                <!-- Company 2 -->
+                <tr class="hover:bg-slate-50/70 transition">
+
+                    <td class="px-5 py-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center font-bold text-sm">
+                                M
+                            </div>
+
+                            <div>
+                                <p class="text-sm font-semibold text-slate-800">MTN Group</p>
+                                <p class="text-xs text-slate-400">careers@mtn.com</p>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td class="px-5 py-4 text-sm text-slate-600">Telecommunications</td>
+
+                    <td class="px-5 py-4 text-sm text-slate-600">Nov 16, 2026</td>
+
+                    <td class="px-5 py-4">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                            In Review
+                        </span>
+                    </td>
+
+                    <td class="px-5 py-4">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+                            <i data-lucide="file-check" class="w-4 h-4"></i>
+                            Complete
+                        </span>
+                    </td>
+
+                    <td class="px-5 py-4">
+                        <div class="flex items-center justify-end gap-2">
+                            <button title="View company" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-blue-600">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+
+                            <button title="Approve company" class="px-3 py-2 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold hover:bg-emerald-100">
+                                Approve
+                            </button>
+
+                            <button title="More options" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100">
+                                <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </td>
+
+                </tr>
+
+
+                <!-- Company 3 -->
+                <tr class="hover:bg-slate-50/70 transition">
+
+                    <td class="px-5 py-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center font-bold text-sm">
+                                E
+                            </div>
+
+                            <div>
+                                <p class="text-sm font-semibold text-slate-800">Equity Bank</p>
+                                <p class="text-xs text-slate-400">talent@equitybank.co.ke</p>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td class="px-5 py-4 text-sm text-slate-600">Financial Services</td>
+
+                    <td class="px-5 py-4 text-sm text-slate-600">Nov 15, 2026</td>
+
+                    <td class="px-5 py-4">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                            Pending Review
+                        </span>
+                    </td>
+
+                    <td class="px-5 py-4">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-rose-600">
+                            <i data-lucide="file-warning" class="w-4 h-4"></i>
+                            Incomplete
+                        </span>
+                    </td>
+
+                    <td class="px-5 py-4">
+                        <div class="flex items-center justify-end gap-2">
+                            <button title="View company" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-blue-600">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+
+                            <button title="Approve company" disabled class="px-3 py-2 rounded-lg bg-slate-100 text-slate-400 text-xs font-semibold cursor-not-allowed">
+                                Approve
+                            </button>
+
+                            <button title="More options" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100">
+                                <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </td>
+
+                </tr>
+
+
+                <!-- Company 4 -->
+                <tr class="hover:bg-slate-50/70 transition">
+
+                    <td class="px-5 py-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold text-sm">
+                                A
+                            </div>
+
+                            <div>
+                                <p class="text-sm font-semibold text-slate-800">Andela</p>
+                                <p class="text-xs text-slate-400">people@andela.com</p>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td class="px-5 py-4 text-sm text-slate-600">Technology</td>
+
+                    <td class="px-5 py-4 text-sm text-slate-600">Nov 14, 2026</td>
+
+                    <td class="px-5 py-4">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                            In Review
+                        </span>
+                    </td>
+
+                    <td class="px-5 py-4">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+                            <i data-lucide="file-check" class="w-4 h-4"></i>
+                            Complete
+                        </span>
+                    </td>
+
+                    <td class="px-5 py-4">
+                        <div class="flex items-center justify-end gap-2">
+                            <button title="View company" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-blue-600">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+
+                            <button title="Approve company" class="px-3 py-2 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold hover:bg-emerald-100">
+                                Approve
+                            </button>
+
+                            <button title="More options" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100">
+                                <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- Table Footer -->
+    <div class="p-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+
+        <p class="text-xs text-slate-500">
+            Showing <span class="font-semibold text-slate-700">4</span> of
+            <span class="font-semibold text-slate-700">12</span> pending companies
+        </p>
+
+        <div class="flex items-center gap-2">
+
+            <button disabled class="px-3 py-2 border border-slate-200 rounded-lg text-xs text-slate-400 cursor-not-allowed">
+                Previous
+            </button>
+
+            <button class="w-8 h-8 rounded-lg bg-blue-600 text-white text-xs font-semibold">
+                1
+            </button>
+
+            <button class="w-8 h-8 rounded-lg border border-slate-200 text-slate-600 text-xs hover:bg-slate-50">
+                2
+            </button>
+
+            <button class="px-3 py-2 border border-slate-200 rounded-lg text-xs text-slate-600 hover:bg-slate-50">
+                Next
+            </button>
+
+        </div>
+
+    </div>
+
+</section>

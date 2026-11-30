@@ -1,0 +1,44 @@
+<!-- User Profile Modal -->
+<div
+    id="user-profile-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-gray-900/50 p-4"
+>
+<div class="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl bg-white shadow-xl">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between border-b border-gray-100 px-6 py-4">
+            <div>
+                <h2 class="text-lg font-semibold text-gray-900">
+                    User Profile
+                </h2>
+
+                <p class="text-sm text-gray-500">
+                    Account information and registration details
+                </p>
+            </div>
+
+            <button
+                type="button"
+                id="close-user-profile"
+                class="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+            >
+                <i data-lucide="x" class="h-5 w-5"></i>
+            </button>
+        </div>
+
+        <!-- Profile Content -->
+        <div id="user-profile-content" class="min-h-0 flex-1 overflow-y-auto p-6">            <!-- Profile details will be rendered here -->
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="flex justify-end border-t border-gray-100 px-6 py-4">
+            <button
+                type="button"
+                id="close-user-profile-footer"
+                class="rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+            >
+                Close
+            </button>
+        </div>
+
+    </div>
+</div>

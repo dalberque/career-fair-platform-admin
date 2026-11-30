@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerFair Admin Dashboard</title>
+    <link href="./dist/output.css" rel="stylesheet">
+</head>
+
+<body class="min-h-screen bg-[#f5f7fb]">
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+
+    <!-- Main dashboard area -->
+    <!-- Main dashboard area -->
+    <main class="ml-[188px] flex h-screen flex-col overflow-hidden">
+
+        <!-- Fixed top navigation -->
+        <div id="topnav-container" class="shrink-0"></div>
+
+        <!-- Independently scrollable page content -->
+        <div
+            id="page-container"
+            class="min-h-0 flex-1 overflow-y-auto"
+        ></div>
+
+    </main>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Analytics functionality -->
+    <script src="./js/analytics.js"></script>
+
+    <!-- modular export - load the users data -->
+    <script type="module" src="./js/users.js"></script>
+
+    <!-- Events functionality -->
+    <script type="module" src="./js/events.js"></script>
+
+    <!-- Booths functionality -->
+    <script type="module" src="./js/booths.js"></script>
+
+    <!-- Dashboard navigation -->
+    <script src="./js/navigation.js"></script>
+
+    <!-- modular export of app.js(main application entry) -->
+    <script type="module" src="./js/app.js"></script>
+
+</body>
+</html>
